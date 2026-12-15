@@ -30,7 +30,16 @@ jobs:
           from pathlib import Path
           p = Path('app/build.gradle')
           s = p.read_text()
-          s = s.replace("    compileSdk 35\\n", "    compileSdk 35\\n\\n    compileOptions {\\n        sourceCompatibility JavaVersion.VERSION_17\\n        targetCompatibility JavaVersion.VERSION_17\\n    }\\n\\n    kotlinOptions {\\n        jvmTarget = '17'\\n    }\\n")
+          s = s.replace("    compileSdk 35", """    compileSdk 35
+
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+
+              kotlinOptions {
+                  jvmTarget = '17'
+              }""")
           p.write_text(s)
           PY
 
