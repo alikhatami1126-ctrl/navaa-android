@@ -23,6 +23,17 @@ jobs:
         working-directory: navaa-android/android
         run: sed -i 's/FAIL_ON_PROJECT_REPOS/PREFER_PROJECT/' settings.gradle
 
+      - name: Align Java and Kotlin targets
+        working-directory: navaa-android/android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('app/build.gradle')
+          s = p.read_text()
+          s = s.replace("    compileSdk 35\\n", "    compileSdk 35\\n\\n    compileOptions {\\n        sourceCompatibility JavaVersion.VERSION_17\\n        targetCompatibility JavaVersion.VERSION_17\\n    }\\n\\n    kotlinOptions {\\n        jvmTarget = '17'\\n    }\\n")
+          p.write_text(s)
+          PY
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
