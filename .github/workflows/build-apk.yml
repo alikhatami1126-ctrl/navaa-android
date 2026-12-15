@@ -19,6 +19,10 @@ jobs:
           test -n "$ARCHIVE"
           unzip -q "$ARCHIVE"
 
+      - name: Allow Capacitor Gradle repositories
+        working-directory: navaa-android/android
+        run: sed -i 's/FAIL_ON_PROJECT_REPOS/PREFER_PROJECT/' settings.gradle
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
