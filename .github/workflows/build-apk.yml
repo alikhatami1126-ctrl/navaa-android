@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'navaa-cloud-build.zip'
+      - 'navaa-cloud-build*.zip'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -13,11 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check project archive
-        run: test -f navaa-cloud-build.zip
-
-      - name: Extract project
-        run: unzip -q navaa-cloud-build.zip
+      - name: Find and extract project archive
+        run: |
+          ARCHIVE=$(find . -maxdepth 1 -type f -name 'navaa-cloud-build*.zip' | head -n 1)
+          test -n "$ARCHIVE"
+          unzip -q "$ARCHIVE"
 
       - uses: actions/setup-node@v4
         with:
